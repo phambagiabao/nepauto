@@ -1,0 +1,5 @@
+Nếp Auto • EmailJS
+Mở thư mục trong VS Code rồi chạy index.html bằng Live Server. Cần có Internet.
+Đã điền ba giá trị trong email-config.js. Nếu gửi lỗi, đối chiếu Public Key bằng cách sao chép trực tiếp từ EmailJS. Không dùng Private Key ở đây.
+Kiểm tra To Email trong mẫu là địa chỉ cố định của cửa hàng. Thử gửi một đơn và một liên hệ bằng dữ liệu giả. Kiểm tra Email History và hộp thư.
+Đây là web tĩnh. Yêu cầu được gửi qua EmailJS và không lưu vào Dashboard. Nếu bật CAPTCHA cần tích hợp thêm widget trước khi sử dụng.

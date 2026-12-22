@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Nếp Auto — Liên hệ</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="top">Phụ kiện ô tô · Giải pháp lưu trữ cho mọi hành trình</div>
+<header>
+<div class="wrap">
+<nav>
+<div class="brand">nếp.<small>AUTO</small></div>
+<div class="links" id="navLinks"><a href="index.html">Trang chủ</a><a href="sanpham.html">Sản phẩm</a><a href="huongdan.html">Hướng dẫn</a><a aria-current="page" href="lienhe.html">Liên hệ</a></div>
+<div class="navright">
+<a class="btn square" href="sanpham.html#sanpham">Mua ngay</a>
+<button aria-expanded="false" aria-label="Mở menu" class="menu-toggle" onclick="toggleMenu()">☰</button>
+</div>
+</nav>
+</div>
+</header>
+<main>
+  <section class="wrap contact-page">
+      <div class="sectionhead">
+        <div class="eyebrow">NẾP AUTO</div>
+        <h1>Liên hệ</h1>
+        <p>Gửi câu hỏi về sản phẩm hoặc cách lắp đặt.</p>
+      </div>
+
+      <div class="contact-layout">
+        <aside class="author-card">
+          <h2 class="author-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Thông tin người thực hiện
+          </h2>
+
+          <div class="author-item">
+            <span class="author-label">Họ và tên</span>
+            <strong class="author-value">Phạm Bá Gia Bảo - Trần Nhật Huy</strong>
+          </div>
+
+          <div class="author-item">
+            <span class="author-label">MSSV</span>
+            <strong class="author-value">CT25CD3103 - CT25CD3108 </strong>
+          </div>
+
+          <div class="author-item">
+            <span class="author-label">Dự án</span>
+            <strong class="author-value">Nếp Auto – Phụ kiện lưu trữ ô tô</strong>
+          </div>
+
+          <div class="author-item">
+            <span class="author-label">Công nghệ</span>
+            <strong class="author-value">HTML5 · CSS3 · Vanilla JavaScript</strong>
+          </div>
+        </aside>
+
+        <form class="glass-panel contact-form" id="contactForm">
+          <label>Họ và tên
+            <input name="name" placeholder="Nhập họ tên" required />
+          </label>
+          <label>Email
+            <input name="email" placeholder="Nhập email" required type="email" />
+          </label>
+          <label>Nội dung
+            <textarea name="message" placeholder="Nhập nội dung" required rows="5"></textarea>
+          </label>
+          <button class="btn primary square" type="submit">Gửi liên hệ</button>
+          <p id="contactResult" role="status">Thông tin liên hệ sẽ được gửi qua email.</p>
+        </form>
+      </div>
+    </section>
+</main>
+<footer>
+<div class="wrap foot">
+<div>
+<div class="brand">nếp.<small>AUTO</small></div>
+<p>Gọn khoang xe. Gọn hành trình.</p>
+</div>
+<div><div class="footlinks"><a href="index.html">Trang chủ</a><a href="sanpham.html">Sản phẩm</a><a href="huongdan.html">Hướng dẫn</a><a href="lienhe.html">Liên hệ</a></div><p>© 2026 Nếp Auto - Phạm Bá Gia Bảo - Trần Nhật Huy</p></div>
+</div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="email-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
