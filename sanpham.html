@@ -13,7 +13,7 @@
 <div class="wrap">
 <nav>
 <div class="brand">nếp.<small>AUTO</small></div>
-<div class="links" id="navLinks"><a href="index.html">Trang chủ</a><a aria-current="page" href="sanpham.html">Sản phẩm</a><a href="huongdan.html">Hướng dẫn</a><a href="lienhe.html">Liên hệ</a></div>
+<div class="links" id="navLinks"><a href="index.html">Trang chủ</a><a aria-current="page" href="sanpham.html">Sản phẩm</a><a href="huongdan.html">Hướng dẫn</a><a href="lienhe.html">Liên hệ</a><a data-account href="dangky.html#login">Đăng nhập</a></div>
 <div class="navright">
 <a class="btn square" href="sanpham.html#sanpham">Mua ngay</a>
 <button aria-expanded="false" aria-label="Mở menu" class="menu-toggle" onclick="toggleMenu()">☰</button>
@@ -62,7 +62,7 @@
 <div class="brand">nếp.<small>AUTO</small></div>
 <p>Gọn khoang xe. Gọn hành trình.</p>
 </div>
-<div><div class="footlinks"><a href="index.html">Trang chủ</a><a href="sanpham.html">Sản phẩm</a><a href="huongdan.html">Hướng dẫn</a><a href="lienhe.html">Liên hệ</a></div><p>© 2026 Nếp Auto - Phạm Bá Gia Bảo - Trần Nhật Huy</p></div>
+<div><div class="footlinks"><a href="index.html">Trang chủ</a><a href="sanpham.html">Sản phẩm</a><a href="huongdan.html">Hướng dẫn</a><a href="lienhe.html">Liên hệ</a><a data-account href="dangky.html#login">Đăng nhập</a></div><p>© 2026 Nếp Auto - Phạm Bá Gia Bảo - Trần Nhật Huy</p></div>
 </div>
 </footer>
 <div class="mobilebar">
@@ -92,5 +92,5 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="email-config.js"></script>
 <script src="script.js"></script>
-</body>
+<script>try{if(sessionStorage.getItem('nepauto.v1.active'))document.querySelectorAll('[data-account]').forEach(a=>a.textContent='Tài khoản')}catch{}</script></body>
 </html>

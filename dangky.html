@@ -1,0 +1,129 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tài khoản | Nếp Auto</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;font:14px 'Be Vietnam Pro',Arial,sans-serif;color:#161616;background:#fafaf8}header,main{width:min(1120px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between}header{height:86px}a{color:inherit;text-underline-offset:4px;font-weight:600}header a{text-decoration:none;font-size:13px}.brand{font-size:32px;font-weight:800;letter-spacing:-2px}.brand small{font-size:11px;letter-spacing:3px;margin-left:9px}
+main{background:white;border:1px solid #e6e6e4;align-items:stretch;margin-bottom:40px}aside{width:49%;background:linear-gradient(transparent 42%,#000b),url('assets/cb1b6b9a434b42de.webp') center/cover;display:flex;align-items:end;padding:42px;color:white;font-size:clamp(28px,3vw,43px);line-height:1.23;font-weight:700;letter-spacing:-1.5px}
+section{width:51%;padding:clamp(26px,5vw,75px);align-self:center;overflow-wrap:anywhere}h1{font-size:clamp(26px,3vw,35px);letter-spacing:-1.4px;margin:10px 0 30px}section>small{letter-spacing:3px;color:#686868;font-weight:600}label{font-weight:500}.field{position:relative;margin:20px 0}input,button{font:inherit;width:100%;height:52px;border:1px solid #ccc;background:white;padding:0 14px;font-size:16px;margin-top:8px}input:focus{outline:2px solid #111}input.password{padding-right:76px}button{cursor:pointer;font-weight:600;background:#141414;color:white;border:none}button:hover{background:#363636}button:disabled{opacity:.55}.eye-icon{position:absolute;bottom:1px;right:1px;width:67px;height:50px;color:#444;background:white;font-size:13px}.eye-icon:hover{background:#eee}p{text-align:center;color:#626262}p a{color:black}#msg{color:#a32b24;line-height:1.55}#msg:empty{display:none}
+@media(max-width:760px){header{height:72px}main{display:block}aside{width:100%;height:135px;font-size:23px;padding:18px;background-position:center 42%}section{width:100%;padding:26px 20px}h1{margin-bottom:18px}.field{margin:14px 0}p{font-size:13px}}
+
+section{padding-block:32px}section>small{display:none}h1{text-align:center;margin:14px 0 22px;font-size:30px}
+#buddy{display:block;margin:0 auto;width:168px;max-width:100%;border-bottom:2px solid #161616}
+#buddy .hand{transition:transform .35s cubic-bezier(.2,.88,.35,1.13);transform-origin:49px 146px;transform:rotate(-165deg)}
+#buddy .wave{transform:rotate(-29deg)}
+#buddy.cover .hand{transform:rotate(0)}
+#buddy.peek .right{transform:rotate(-30deg)}
+#look{transition:transform .14s}
+#lids{transform-origin:100px 68px;animation:blink 5s infinite}
+@keyframes blink{0%,47%,51%,100%{transform:scaleY(1)}49%{transform:scaleY(.06)}}
+#buddy[hidden]{display:none}
+@media(max-width:760px){aside{display:none}section{padding:22px}#buddy{width:136px}h1{font-size:26px;margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){#buddy *{transition:none!important;animation:none!important}}
+</style>
+<header><a class="brand" href="index.html">nếp.<small>AUTO</small></a><a href="index.html">← Về cửa hàng</a></header>
+<main><aside>Gọn khoang xe.<br>Gọn hành trình.</aside><section><small>NẾP AUTO / THÀNH VIÊN</small>
+<svg id="buddy" aria-hidden="true" viewBox="0 0 200 173">
+<defs>
+<g id="arm"><path d="M49 146 Q17 116 44 85 L66 65" stroke="#0d0d0d" stroke-width="33" fill="none" stroke-linecap="round"/>
+<path d="M49 146 Q17 116 44 85 L66 65" stroke="white" stroke-width="25" fill="none" stroke-linecap="round"/>
+<ellipse cx="65" cy="65" rx="24" ry="18" fill="#0d0d0d"/><ellipse cx="65" cy="65" rx="20" ry="14" fill="white"/><path d="M52 78L44 85" stroke="white" stroke-width="21" stroke-linecap="round"/></g>
+</defs>
+<g stroke="#090909" stroke-width="4.6" fill="white" stroke-linecap="round" stroke-linejoin="round">
+<path d="M49 179V136C24 116 10 76 29 43C47 8 91-1 128 12C164 24 185 53 178 86Q173 118 140 133Q162 148 157 179"/>
+<path d="M49 136Q53 139 58 141M140 155V179"/>
+<g id="lids">
+<path d="M39 71Q42 48 81 56Q93 58 87 72Q84 83 54 80Q38 80 39 71Z"/>
+<path d="M119 71Q119 51 142 53Q162 54 161 71Q160 83 139 81Q118 81 119 71Z"/>
+<g id="look" fill="black" stroke="none"><ellipse cx="64" cy="68" rx="13.5" ry="13"/><ellipse cx="141" cy="68" rx="12" ry="13"/></g></g>
+<path d="M94 97Q94 94 116 96Q118 112 105 112Q95 112 94 97Z"/>
+</g>
+<g class="hand wave"><use href="#arm"/></g>
+<g transform="translate(200 0) scale(-1 1)"><g class="hand right"><use href="#arm"/></g></g>
+</svg><form method="post" action="about:blank" id="signupForm"><h1>Tạo tài khoản</h1>
+                    <div class="field input-field">
+                        <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="ban@example.com" class="input" required></label>
+                    </div>
+
+                    <div class="field input-field">
+                        <label>Mật khẩu<input type="password" name="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Tối thiểu 10 ký tự" class="password create-password" required></label><button type="button" class="eye-icon">Hiện</button>
+                    </div>
+
+                    <div class="field input-field">
+                        <label>Xác nhận mật khẩu<input type="password" name="confirm" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Nhập lại mật khẩu" class="password confirm-password" required></label><button type="button" class="eye-icon">Hiện</button>
+                        
+                    </div>
+
+                    <div class="field button-field">
+                        <button type="submit">Tạo tài khoản →</button>
+                    </div>
+                <p>Đã có tài khoản? <a href="#login">Đăng nhập</a></p></form><form method="post" action="about:blank" hidden id="loginForm"><h1>Đăng nhập</h1>
+                    <div class="field input-field">
+                        <label>Email<input type="email" class="input" name="email" autocomplete="email" maxlength="254" placeholder="ban@example.com" required></label>
+                    </div>
+
+                    <div class="field input-field">
+                        <label>Mật khẩu<input type="password" class="password" name="password" autocomplete="current-password" minlength="10" maxlength="128" placeholder="Tối thiểu 10 ký tự" required></label><button type="button" class="eye-icon">Hiện</button>
+                        
+                    </div>
+                    
+                    
+
+                    <div class="field button-field">
+                        <button type="submit">Đăng nhập →</button>
+                    </div>
+                <p>Chưa có tài khoản? <a href="#signup">Đăng ký</a></p></form>
+<div id="profile" hidden><h1>Tài khoản của bạn</h1><strong id="identity"></strong><p><a href="sanpham.html#sanpham">Tiếp tục mua sắm →</a></p><button id="logout">Đăng xuất</button></div><p id="msg" role="alert"></p><p style="font-size:12px;line-height:1.6;color:#666">Tài khoản thử nghiệm chỉ dùng trên trình duyệt này. Xóa dữ liệu trang sẽ xóa tài khoản. Hãy dùng mật khẩu riêng cho bản thử.</p></section></main>
+<script>
+const $=id=>document.getElementById(id);let current='';
+
+const buddy=$('buddy'),look=$('look');
+function react(){
+ buddy.hidden=!!current;
+ const visible=document.querySelector('form:not([hidden])');
+ const active=document.activeElement;
+ const inputs=visible?[...visible.querySelectorAll('.password')]:[];
+ const covering=inputs.some(i=>i===active||i.value.length||i.type==='text'||i.closest('.field').contains(active));
+ buddy.classList.toggle('cover',covering);
+ buddy.classList.toggle('peek',inputs.some(i=>i.type==='text'));
+ look.style.transform=active?.type==='email'?'translate('+Math.min(4,active.value.length*.4-4)+'px,2px)':'';
+}
+document.addEventListener('focusin',react);
+document.addEventListener('focusout',()=>setTimeout(react,0));
+document.addEventListener('input',react);
+document.addEventListener('pointermove',e=>{
+ if(current||buddy.classList.contains('cover')||document.activeElement.type==='email')return;
+ const r=buddy.getBoundingClientRect();
+ look.style.transform='translate('+4*Math.tanh((e.clientX-r.left-r.width/2)/160)+'px,'+2*Math.tanh((e.clientY-r.top-r.height*.4)/100)+'px)';
+});
+function show(email='',note=''){
+ current=email; $('identity').textContent=email;$('profile').hidden=!email;
+ $('signupForm').hidden=!!email||location.hash!=='#signup';$('loginForm').hidden=!!email||location.hash==='#signup';$('msg').textContent=note;
+ document.querySelectorAll('.eye-icon').forEach(b=>{b.previousElementSibling.querySelector('input').type='password';b.textContent='Hiện'});react()
+}
+window.onhashchange=()=>show(current);
+document.querySelectorAll('.eye-icon').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling.querySelector('input');i.type=i.type==='password'?'text':'password';b.textContent=i.type==='text'?'Ẩn':'Hiện';i.focus();react()})
+const key='nepauto.v1.',session=key+'active';
+async function api(path,body){
+ if(!path)return {email:sessionStorage.getItem(session)||''};
+ if(path==='/logout'){sessionStorage.removeItem(session);return {}}
+ const email=body.email.trim().toLowerCase(),id=key+'profile.'+email;
+ const record=JSON.parse(localStorage.getItem(id)||'null');
+ if(path==='/register'&&record)throw Error('Email đã đăng ký trên trình duyệt này.');
+ if(path==='/login'&&!record)throw Error('Chưa có tài khoản này trên trình duyệt. Hãy chọn Đăng ký.');
+ const salt=record?new Uint8Array(record.salt):crypto.getRandomValues(new Uint8Array(16));
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(body.password),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},k,256);
+ const digest=btoa(String.fromCharCode(...new Uint8Array(bits)));
+ if(record&&record.digest!==digest)throw Error('Mật khẩu chưa đúng.');
+ if(!record)localStorage.setItem(id,JSON.stringify({salt:Array.from(salt),digest}));
+ sessionStorage.setItem(session,email);return {email}
+}
+for(const f of document.forms)f.onsubmit=async e=>{
+ e.preventDefault();const data=Object.fromEntries(new FormData(f)),signup=f.id==='signupForm',btn=f.querySelector('[type=submit]');
+ if(signup&&data.password!==data.confirm){$('msg').textContent='Hai mật khẩu chưa khớp.';f.elements.namedItem('confirm').focus();return}
+ delete data.confirm;btn.disabled=true;$('msg').textContent='';
+ try{const d=await api(signup?'/register':'/login',data);for(const form of document.forms)form.reset();show(d.email);$('profile').querySelector('h1').textContent=signup?'Đăng ký thành công!':'Tài khoản của bạn'}
+ catch(e){$('msg').textContent=e.message}finally{btn.disabled=false}
+}
+$('logout').onclick=async()=>{try{await api('/logout',{});location.hash='login';show()}catch(e){$('msg').textContent='Chưa thể đăng xuất. Hãy thử lại.'}}
+show();api('').then(d=>{if(d.email&&!current)show(d.email)}).catch(()=>{$('msg').textContent='Hãy cho phép lưu dữ liệu trên trình duyệt này.'})
+</script></html>
