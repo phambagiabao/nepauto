@@ -34,12 +34,18 @@ selectImage(0);
 let q = 1;
 let price = 249000;
 function money(n) { return n.toLocaleString('vi-VN') + '₫'; }
+function deal(){
+ const rate=q>=5?10:q>=2?5:0;
+ const saved=price*q*rate/100;
+ return {rate,total:price*q-saved,note:rate?'Giảm '+rate+'% · Tiết kiệm '+money(saved):''};
+}
 function renderTotals() {
     if (!document.getElementById('quantity')) return;
     document.getElementById('quantity').textContent = q;
-    document.getElementById('qtynote').textContent = q + ' sản phẩm';
-    document.getElementById('subtotal').textContent = money(q * price);
-    document.getElementById('mobiletotal').textContent = money(q * price);
+    document.querySelectorAll('[data-tier]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tier)===deal().rate)));
+    document.getElementById('qtynote').textContent = deal().note || '1 sản phẩm';
+    document.getElementById('subtotal').textContent = money(deal().total);
+    document.getElementById('mobiletotal').textContent = money(deal().total);
     let buttons = document.querySelectorAll('.stepper button');
     buttons[0].disabled = q === 1;
     buttons[1].disabled = q === 20;
@@ -53,15 +59,15 @@ renderTotals();
 //Hộp thoại đặt hàng (chỉ minh họa, không gửi dữ liệu)
 const checkout = document.getElementById('checkout');
 function order() {
-    document.getElementById('total').textContent = q + ' sản phẩm · ' + money(q * price);
+    document.getElementById('total').textContent = q + ' sản phẩm · ' + money(deal().total);
     document.getElementById('result').textContent = '';
-    checkout.showModal();
+    document.getElementById('discount').textContent=deal().note;checkout.showModal();
 }
 if (checkout) {
 document.getElementById('form').onsubmit = function(e) {
  e.preventDefault();
  const fields = Object.fromEntries(new FormData(this));
- sendMail(this, 'result', {...fields, type:'Đơn hàng', product:'Túi treo trần xe ô tô', quantity:q, total:money(q*price), order_id:'NEP-'+Date.now(), email:'', message:'Yêu cầu đặt hàng'});
+ sendMail(this, 'result', {...fields, type:'Đơn hàng', product:'Túi treo trần xe ô tô', quantity:q, total:money(deal().total), order_id:'NEP-'+Date.now(), email:'', message:'Yêu cầu đặt hàng '+deal().note});
 };
 checkout.onclick = function (e) { if (e.target === checkout) checkout.close(); };
 }
@@ -107,7 +113,7 @@ for (const video of videos) {
 const contactForm = document.getElementById('contactForm');
 if (contactForm) contactForm.onsubmit = function(e) {
  e.preventDefault();
- sendMail(this,'contactResult',{...Object.fromEntries(new FormData(this)),type:'Liên hệ',phone:'',address:'',product:'',quantity:'',total:'',order_id:''});
+ sendMail(this,'contactResult',{...Object.fromEntries(new FormData(this)),type:'Liên hệ',message:'['+topic.selectedOptions[0].textContent+'] '+this.elements.message.value,phone:'',address:'',product:'',quantity:'',total:'',order_id:''});
 };
 async function sendMail(form, resultId, params) {
  const result = document.getElementById(resultId);
@@ -120,7 +126,17 @@ async function sendMail(form, resultId, params) {
  result.textContent='Đang gửi...';
  try {
   await emailjs.send(config.serviceId,config.templateId,params,{publicKey:config.publicKey});
-  result.textContent='Đã gửi thành công!'; form.reset();
+  result.textContent=params.order_id?'Đã gửi yêu cầu đặt hàng. Mã đơn: '+params.order_id+'. Hãy lưu mã này để tra cứu.':'Đã gửi liên hệ. Vui lòng theo dõi email phản hồi.'; form.reset();
  } catch(error) { result.textContent='Gửi thất bại. Vui lòng thử lại.'; }
  finally { if(button) button.disabled=false; }
+}
+
+const topic=document.getElementById('topic');
+if(topic){
+ const tips={xe:'Ghi tên xe, đời xe, khoảng cách giữa bốn tay nắm và thông số bạn cần hỏi.',ship:'Ghi số túi, phường/xã và tỉnh/thành nhận hàng.',sua:'Ghi mã đơn, số điện thoại và thay đổi bạn muốn thực hiện.',doi:'Ghi mã đơn hoặc số điện thoại, ngày nhận, tình trạng hàng và phương án bạn mong muốn. Chờ shop xác nhận phí và thời hạn trước khi gửi lại.',bh:'Ghi mã đơn hoặc số điện thoại, ngày nhận, vị trí và thời điểm phát hiện lỗi. Chờ xác nhận trước khi gửi lại.',si:'Ghi tên cửa hàng, khu vực, số túi nhập lần đầu và số lượng dự kiến mỗi tháng.',le:'Ghi số túi muốn nhập thử, nơi nhận và hình thức bán hàng.',nhieu:'Ghi số túi dự kiến, nơi nhận và ngày cần hàng.'};
+ const key=new URLSearchParams(location.search).get('hotro');
+ if(Object.prototype.hasOwnProperty.call(tips,key))topic.value=key;
+ topic.onchange=()=>{document.getElementById('tip').textContent=tips[topic.value]||''};
+ topic.onchange();
+ contactForm.addEventListener('reset',()=>setTimeout(()=>topic.onchange(),0));
 }

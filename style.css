@@ -1604,3 +1604,10 @@ button, input, textarea, select, option { font-family: inherit; }
  input,textarea { font-size:16px; }
 }
 @media(max-width:350px) { .hero .actions { grid-template-columns:1fr; } }
+
+.help{max-width:900px;margin:auto}.topics,.offers>div{display:flex;gap:8px;flex-wrap:wrap}.topics a,.offers button{padding:12px 15px;border:1px solid #ccc;font-size:13px;font-weight:600;color:#151515;background:#fff;cursor:pointer}
+.topics a:hover,.offers button:hover,.offers button[aria-pressed=true]{background:#141414;color:white;border-color:#141414}
+.helpgroup,#contactForm{scroll-margin-top:110px}.helpgroup{margin-top:38px}.helpgroup h3{font-size:22px;margin-bottom:10px}.helpgroup p{color:#444;line-height:1.8;font-size:15px;max-width:74ch}.helpgroup summary{font-weight:600;cursor:pointer;line-height:1.55}.helpgroup details a,.offers a{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.offers{margin:20px 0;font-size:14px}.offers>div{margin-top:10px}.offers button{flex:1;padding:12px 5px;font-family:inherit;line-height:1.55}.offers small{display:block;font-size:12px;font-weight:400;color:inherit}
+#qtynote{text-align:right;max-width:48%;color:#414141}#topic{width:100%;display:block;margin-top:8px;background:#fff;color:#151515;border:1px solid #ccc;font:inherit;padding:13px}#tip{font-size:14px;line-height:1.6;color:#444}#tip:empty,#discount:empty{display:none}
+@media(max-width:600px){.topics{display:grid;grid-template-columns:1fr 1fr}.topics a{padding:12px 8px;font-size:12px}.offers button{font-size:12px}.helpgroup summary{font-size:15px}.helpgroup h3{font-size:20px}}
