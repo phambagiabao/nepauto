@@ -1,0 +1,31 @@
+
+#nep-toast{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:13px;width:min(410px,92vw);box-sizing:border-box;padding:16px 18px;border-radius:16px;background:#066446;color:white;box-shadow:0 10px 40px #052f2333;animation:toastIn .32s ease-out;font:15px/1.5 'Be Vietnam Pro',sans-serif}
+#nep-toast.warn{background:#1757a4}#nep-toast i,.receipt i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#ffffff30;color:white;font:700 22px Arial}
+#nep-toast span{display:block;font-size:13px;color:#fff}#nep-toast button{width:30px;height:34px;margin:0 0 0 auto;padding:0;background:none;border:0;color:#fff;cursor:pointer;font-size:22px}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-20px)}}
+#checkout{width:min(540px,calc(100% - 28px));max-height:92dvh;background:white;padding:0;border:none;border-radius:18px;overscroll-behavior:contain}
+#checkout[open]{animation:cartIn .28s ease-out}#checkout::backdrop{background:#10181773;backdrop-filter:blur(7px)}
+@keyframes cartIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+#checkout [hidden]{display:none!important}#checkout .close{position:absolute;right:16px;top:16px;cursor:pointer;width:36px;height:36px;border-radius:50%;background:#f3f4f4;font-size:23px}
+#cartBody{padding:26px}#cartBody h2{font-size:25px;letter-spacing:-1px;line-height:1.25;margin:5px 30px 20px 0}
+#cartBody h3{font-size:16px;margin:18px 0 12px;letter-spacing:-.4px}
+.basket{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;background:#f4f6f5;font-size:14px;line-height:1.55}
+.basket img{width:82px;height:82px;object-fit:cover;border-radius:9px}
+.basket small{display:block;color:#555;font-size:13px}#discount{color:#007550;font-weight:600;font-size:12px}
+#checkout .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#checkout input,#checkout textarea{font:400 16px/1.45 'Be Vietnam Pro',sans-serif;padding:11px;border-radius:9px;border:1px solid #d5dbd9;margin:5px 0 12px;min-width:0}
+#checkout label{min-width:0}#checkout textarea{min-height:68px;display:block}
+#checkout input:focus,#checkout textarea:focus{outline:2px solid #16765c;outline-offset:0}
+#checkout .remember{display:flex;align-items:center;gap:7px;font-weight:400}#checkout .remember input{width:18px;height:18px;accent-color:#137355;margin:0}
+#checkout .sum{margin:18px 0 6px;border-top:1px solid #eee;padding-top:13px;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+#total{font-size:21px;letter-spacing:-.6px}#checkout .micro{font-size:12px;line-height:1.6;color:#555;margin:0}
+#checkout .send{display:block;background:#111;color:#fff;width:100%;padding:15px;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;margin-top:15px}
+#checkout .send:hover{background:#075e48}#checkout .send:disabled{opacity:.55;cursor:wait}
+#result:not(:empty){margin-top:10px;font-size:14px;color:#1757a4}
+#savedBox,#addressBook{padding:16px;border-radius:12px;background:#eff9f4;color:#144535;font-size:14px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-line}
+#addressBook{margin:18px 0}#addressBook button,#savedBox button{color:#095b42;font-size:14px;display:block;width:auto;cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;height:auto;margin-top:8px}
+.receipt{text-align:center;background:linear-gradient(#d3fae8,#fff);padding:42px 24px 26px;color:#074c35;animation:cartIn .35s ease}
+.receipt i{margin:auto;background:#078458;width:64px;height:64px;font-size:35px;animation:cartIn .5s ease}
+.receipt h2{font-size:26px;letter-spacing:-1px;margin:18px 0 8px}.receipt p{font-size:14px;line-height:1.7;color:#35584b;margin:12px 0}
+@media(max-width:540px){#cartBody{padding:18px}#cartBody h2{font-size:21px}#checkout .row{grid-template-columns:1fr;gap:0}.basket img{width:64px;height:70px}.basket{gap:10px;font-size:13px}#checkout .close{top:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){#nep-toast,#checkout[open],.receipt,.receipt i{animation:none}}

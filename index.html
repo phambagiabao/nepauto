@@ -6,7 +6,7 @@
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>Nếp Auto — Trang chủ</title>
     <link href="style.css?v=deal2" rel="stylesheet"/>
-</head>
+<link rel="stylesheet" href="nep-ui.css"></head>
 <body>
     <div class="top">Phụ kiện ô tô · Giải pháp lưu trữ cho mọi hành trình</div>
     <header>
@@ -137,24 +137,27 @@
 <button class="btn primary square" onclick="order()">Đặt mua</button>
 </div>
 <dialog aria-label="Thông tin đặt hàng" id="checkout">
-<button aria-label="Đóng" class="close" onclick="checkout.close()">×</button>
-<h2 style="font-size:30px;margin:0 0 8px">Thông tin đặt hàng</h2>
-<div class="order-summary">
-<strong>Túi treo trần xe ô tô</strong>
-<p id="discount"></p><p id="total"></p>
-<small>Thanh toán khi nhận hàng (COD). Phí vận chuyển xác nhận sau.</small>
-</div>
-<form id="form">
-<label>Họ và tên<input autocomplete="name" name="name" placeholder="Nhập họ và tên" required=""/></label>
+<button aria-label="Đóng" class="close" type="button" onclick="checkout.close()">×</button>
+<div id="cartBody"><h2>Thông tin đặt hàng</h2>
+<div class="basket"><img src="assets/cb1b6b9a434b42de.webp" alt="Túi treo trần xe"><div><strong>Túi treo trần xe ô tô</strong><small id="countLine"></small><div id="discount"></div></div></div>
+<form id="form" method="post">
+<h3>Giao đến</h3>
+<div id="savedBox" hidden><strong id="receiver"></strong><div id="destination"></div><button type="button" id="editShip">Thay đổi thông tin</button></div>
+<div id="shipFields"><div class="row">
+<label>Họ và tên<input autocomplete="name" name="name" maxlength="120" placeholder="Nhập họ và tên" required=""/></label>
 <label>Số điện thoại<input autocomplete="tel" inputmode="tel" name="phone" pattern="[0-9]{10}" placeholder="Ví dụ: 0912345678" required="" type="tel"/></label>
-<label>Địa chỉ giao hàng<textarea autocomplete="street-address" name="address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" required=""></textarea></label>
-<button class="btn primary square" style="width:100%">Gửi đơn hàng</button>
-<p class="micro">Thông tin được gửi đến cửa hàng để xác nhận đơn hàng.</p>
-</form>
-<p id="result" role="status"></p>
+</div><label>Địa chỉ giao hàng<textarea autocomplete="street-address" name="address" rows="2" maxlength="500" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" required=""></textarea></label>
+</div>
+<label class="remember" id="rememberLine" hidden><input type="checkbox" id="remember"> Lưu thông tin cho lần sau trên trình duyệt này</label>
+<p class="micro" id="guestHint"></p>
+<div class="sum">Tạm tính<strong id="total"></strong></div>
+<p class="micro">Thanh toán khi nhận hàng · Shop sẽ xác nhận phí giao riêng.</p>
+<button class="send" type="submit">Gửi đơn hàng →</button>
+</form><p id="result" role="status"></p></div>
+<div class="receipt" id="receipt" hidden role="status"><i>✓</i><h2>Đặt hàng thành công!</h2><strong id="receiptCode"></strong><p id="receiptPrice"></p><p>Shop đã nhận yêu cầu và sẽ liên hệ xác nhận đơn cùng phí giao hàng. Bạn nhớ lưu mã đơn nhé.</p><button class="send" type="button" onclick="checkout.close()">Tiếp tục mua sắm</button></div>
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="email-config.js"></script>
-<script src="script.js?v=deal2"></script>
+<script src="nep-ui.js"></script><script src="script.js?v=cart3"></script>
 <script>try{if(sessionStorage.getItem('nepauto.v1.active'))document.querySelectorAll('[data-account]').forEach(a=>a.textContent='Tài khoản')}catch{}</script></body>
 </html>

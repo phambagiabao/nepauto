@@ -1,5 +1,5 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tài khoản | Nếp Auto</title>
-<style>
+<link href="nep-ui.css" rel="stylesheet"><script src="nep-ui.js"></script><style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;font:14px 'Be Vietnam Pro',Arial,sans-serif;color:#161616;background:#fafaf8}header,main{width:min(1120px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between}header{height:86px}a{color:inherit;text-underline-offset:4px;font-weight:600}header a{text-decoration:none;font-size:13px}.brand{font-size:32px;font-weight:800;letter-spacing:-2px}.brand small{font-size:11px;letter-spacing:3px;margin-left:9px}
 main{background:white;border:1px solid #e6e6e4;align-items:stretch;margin-bottom:40px}aside{width:49%;background:linear-gradient(transparent 42%,#000b),url('assets/cb1b6b9a434b42de.webp') center/cover;display:flex;align-items:end;padding:42px;color:white;font-size:clamp(28px,3vw,43px);line-height:1.23;font-weight:700;letter-spacing:-1.5px}
@@ -71,7 +71,7 @@ section{padding-block:32px}section>small{display:none}h1{text-align:center;margi
                         <button type="submit">Đăng nhập →</button>
                     </div>
                 <p>Chưa có tài khoản? <a href="#signup">Đăng ký</a></p></form>
-<div id="profile" hidden><h1>Tài khoản của bạn</h1><strong id="identity"></strong><p><a href="sanpham.html#sanpham">Tiếp tục mua sắm →</a></p><button id="logout">Đăng xuất</button></div><p id="msg" role="alert"></p><p style="font-size:12px;line-height:1.6;color:#666">Tài khoản thử nghiệm chỉ dùng trên trình duyệt này. Xóa dữ liệu trang sẽ xóa tài khoản. Hãy dùng mật khẩu riêng cho bản thử.</p></section></main>
+<div id="profile" hidden><h1>Tài khoản của bạn</h1><strong id="identity"></strong><p><a href="sanpham.html#sanpham">Tiếp tục mua sắm →</a></p><div id="addressBook" hidden><strong>Thông tin giao hàng</strong><div id="addressInfo"></div><button type="button" id="forget">Xóa thông tin giao hàng</button></div><button id="logout">Đăng xuất</button></div><p id="msg" role="alert"></p><p style="font-size:12px;line-height:1.6;color:#666">Tài khoản thử nghiệm chỉ dùng trên trình duyệt này. Xóa dữ liệu trang sẽ xóa tài khoản. Hãy dùng mật khẩu riêng cho bản thử.</p></section></main>
 <script>
 const $=id=>document.getElementById(id);let current='';
 
@@ -95,7 +95,9 @@ document.addEventListener('pointermove',e=>{
  look.style.transform='translate('+4*Math.tanh((e.clientX-r.left-r.width/2)/160)+'px,'+2*Math.tanh((e.clientY-r.top-r.height*.4)/100)+'px)';
 });
 function show(email='',note=''){
- current=email; $('identity').textContent=email;$('profile').hidden=!email;
+ current=email;
+ $('addressBook').hidden=true;$('addressInfo').textContent='';
+ if(email)NepUI.read().then(d=>{if(d&&email===current){$('addressInfo').textContent=d.name+' · '+d.phone+'\n'+d.address;$('addressBook').hidden=false}}).catch(()=>{}); $('identity').textContent=email;$('profile').hidden=!email;
  $('signupForm').hidden=!!email||location.hash!=='#signup';$('loginForm').hidden=!!email||location.hash==='#signup';$('msg').textContent=note;
  document.querySelectorAll('.eye-icon').forEach(b=>{b.previousElementSibling.querySelector('input').type='password';b.textContent='Hiện'});react()
 }
@@ -103,8 +105,8 @@ window.onhashchange=()=>show(current);
 document.querySelectorAll('.eye-icon').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling.querySelector('input');i.type=i.type==='password'?'text':'password';b.textContent=i.type==='text'?'Ẩn':'Hiện';i.focus();react()})
 const key='nepauto.v1.',session=key+'active';
 async function api(path,body){
- if(!path)return {email:sessionStorage.getItem(session)||''};
- if(path==='/logout'){sessionStorage.removeItem(session);return {}}
+ if(!path&&!NepUI.ready())sessionStorage.removeItem(session);if(!path)return {email:sessionStorage.getItem(session)||''};
+ if(path==='/logout'){NepUI.lock();sessionStorage.removeItem(session);return {}}
  const email=body.email.trim().toLowerCase(),id=key+'profile.'+email;
  const record=JSON.parse(localStorage.getItem(id)||'null');
  if(path==='/register'&&record)throw Error('Email đã đăng ký trên trình duyệt này.');
@@ -115,15 +117,17 @@ async function api(path,body){
  const digest=btoa(String.fromCharCode(...new Uint8Array(bits)));
  if(record&&record.digest!==digest)throw Error('Mật khẩu chưa đúng.');
  if(!record)localStorage.setItem(id,JSON.stringify({salt:Array.from(salt),digest}));
- sessionStorage.setItem(session,email);return {email}
+ await NepUI.start(k,salt);sessionStorage.setItem(session,email);return {email}
 }
 for(const f of document.forms)f.onsubmit=async e=>{
  e.preventDefault();const data=Object.fromEntries(new FormData(f)),signup=f.id==='signupForm',btn=f.querySelector('[type=submit]');
  if(signup&&data.password!==data.confirm){$('msg').textContent='Hai mật khẩu chưa khớp.';f.elements.namedItem('confirm').focus();return}
  delete data.confirm;btn.disabled=true;$('msg').textContent='';
- try{const d=await api(signup?'/register':'/login',data);for(const form of document.forms)form.reset();show(d.email);$('profile').querySelector('h1').textContent=signup?'Đăng ký thành công!':'Tài khoản của bạn'}
- catch(e){$('msg').textContent=e.message}finally{btn.disabled=false}
+ try{const d=await api(signup?'/register':'/login',data);for(const form of document.forms)form.reset();show(d.email);$('profile').querySelector('h1').textContent='Tài khoản của bạn';NepUI.pop(signup?'Đăng ký thành công!':'Đăng nhập thành công!', 'Chào mừng bạn đến với Nếp Auto.')}
+ catch(e){const note=!signup&&/Chưa có tài khoản|Mật khẩu chưa/.test(e.message)?'Sai email hoặc mật khẩu.':e.message;$('msg').textContent=note;NepUI.pop(note,'Kiểm tra lại thông tin trên trình duyệt này.',true)}finally{btn.disabled=false}
 }
 $('logout').onclick=async()=>{try{await api('/logout',{});location.hash='login';show()}catch(e){$('msg').textContent='Chưa thể đăng xuất. Hãy thử lại.'}}
+$('forget').onclick=()=>{NepUI.remove();$('addressBook').hidden=true;$('addressInfo').textContent='';NepUI.pop('Đã xóa thông tin giao hàng')};
+$('loginForm').querySelector('.password').removeAttribute('minlength');
 show();api('').then(d=>{if(d.email&&!current)show(d.email)}).catch(()=>{$('msg').textContent='Hãy cho phép lưu dữ liệu trên trình duyệt này.'})
 </script></html>

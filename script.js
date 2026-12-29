@@ -56,20 +56,52 @@ function change(n) {
 }
 renderTotals();
 
-//Hộp thoại đặt hàng (chỉ minh họa, không gửi dữ liệu)
-const checkout = document.getElementById('checkout');
-function order() {
-    document.getElementById('total').textContent = q + ' sản phẩm · ' + money(deal().total);
-    document.getElementById('result').textContent = '';
-    document.getElementById('discount').textContent=deal().note;checkout.showModal();
+const checkout=document.getElementById('checkout'),el=id=>document.getElementById(id);
+let busy=false,version=0;
+async function order(){
+ if(busy||checkout.open)return;
+ const attempt=++version,form=el('form'),send=form.querySelector('.send');
+ form.reset();el('cartBody').hidden=false;el('receipt').hidden=true;
+ el('countLine').textContent='Đen · '+q+' túi × '+money(deal().total/q);
+ el('total').textContent=money(deal().total);
+ el('result').textContent='';el('discount').textContent=deal().note;
+ el('rememberLine').hidden=!NepUI.ready();el('remember').checked=NepUI.ready();
+ el('guestHint').textContent=NepUI.ready()?'':NepUI.user()?'Đăng nhập lại để lưu địa chỉ trên trình duyệt này.':'Bạn đang mua với tư cách khách. Đăng nhập trước khi mua để lưu địa chỉ.';
+ el('savedBox').hidden=true;el('shipFields').hidden=false;send.disabled=true;
+ let saved=null;
+ try{saved=await NepUI.read()}catch{el('result').textContent='Không đọc được địa chỉ đã lưu. Vui lòng nhập lại.'}
+ if(attempt!==version)return;
+ if(saved){
+ for(const k of ['name','phone','address'])form.elements.namedItem(k).value=saved[k];
+ el('receiver').textContent=saved.name+' · '+saved.phone;el('destination').textContent=saved.address;
+ el('savedBox').hidden=false;el('shipFields').hidden=true;
+ }
+ send.disabled=false;checkout.showModal();checkout.scrollTop=0;
 }
-if (checkout) {
-document.getElementById('form').onsubmit = function(e) {
- e.preventDefault();
- const fields = Object.fromEntries(new FormData(this));
- sendMail(this, 'result', {...fields, type:'Đơn hàng', product:'Túi treo trần xe ô tô', quantity:q, total:money(deal().total), order_id:'NEP-'+Date.now(), email:'', message:'Yêu cầu đặt hàng '+deal().note});
-};
-checkout.onclick = function (e) { if (e.target === checkout) checkout.close(); };
+if(checkout){
+ el('editShip').onclick=()=>{el('savedBox').hidden=true;el('shipFields').hidden=false;el('form').elements.namedItem('name').focus()};
+ checkout.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+ checkout.onclick=e=>{
+ if(e.target===checkout&&!busy){const r=checkout.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)checkout.close()}};
+ el('form').onsubmit=async function(e){
+ e.preventDefault();if(busy)return;
+ const fields=Object.fromEntries(new FormData(this));
+ fields.name=fields.name.trim();fields.address=fields.address.trim();
+ if(!fields.name||!fields.address){el('result').textContent='Vui lòng nhập họ tên và địa chỉ.';return}
+ busy=true;
+ const btn=this.querySelector('.send'),close=checkout.querySelector('.close'),id='NEP-'+Date.now(),save=el('remember').checked;
+ btn.textContent='Đang gửi…';close.disabled=true;
+ const inputs=this.querySelectorAll('input,textarea,button');inputs.forEach(i=>i.disabled=true);
+ try{
+ const ok=await sendMail(this,'result',{...fields,type:'Đơn hàng',product:'Túi treo trần xe ô tô',quantity:q,total:money(deal().total),order_id:id,email:'',message:'Yêu cầu đặt hàng '+deal().note});
+ if(!ok){el('result').scrollIntoView({block:'nearest'});return}
+ let note='';
+ if(NepUI.ready())try{if(save){await NepUI.save(fields);note=' · Đã lưu nơi nhận'}else NepUI.remove()}catch{note=' · Không thể lưu nơi nhận'}
+ el('receiptCode').textContent='Mã đơn '+id;
+ el('receiptPrice').textContent=q+' túi · '+money(deal().total)+note;
+ el('cartBody').hidden=true;el('receipt').hidden=false;checkout.scrollTop=0;
+ }finally{busy=false;inputs.forEach(i=>i.disabled=false);close.disabled=false;btn.textContent='Gửi đơn hàng →'}
+ };
 }
 
 //Menu trên điện thoại
@@ -126,7 +158,7 @@ async function sendMail(form, resultId, params) {
  result.textContent='Đang gửi...';
  try {
   await emailjs.send(config.serviceId,config.templateId,params,{publicKey:config.publicKey});
-  result.textContent=params.order_id?'Đã gửi yêu cầu đặt hàng. Mã đơn: '+params.order_id+'. Hãy lưu mã này để tra cứu.':'Đã gửi liên hệ. Vui lòng theo dõi email phản hồi.'; form.reset();
+  result.textContent=params.order_id?'Đã gửi yêu cầu đặt hàng. Mã đơn: '+params.order_id+'. Hãy lưu mã này để tra cứu.':'Đã gửi liên hệ. Vui lòng theo dõi email phản hồi.'; form.reset();return true;
  } catch(error) { result.textContent='Gửi thất bại. Vui lòng thử lại.'; }
  finally { if(button) button.disabled=false; }
 }
